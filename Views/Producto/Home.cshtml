@@ -1,0 +1,29 @@
+﻿@model List<Producto>
+
+<h2>Productos Favoritos</h2>
+
+@if (!Model.Any())
+{
+    <p style="color:red;">No hay productos favoritos.</p>
+}
+else
+{
+    <div style="display:flex; gap:20px; flex-wrap:wrap;">
+
+        @foreach (var p in Model)
+        {
+            <div style="border:1px solid #ccc; padding:15px; width:200px; border-radius:10px;">
+
+                <h4>@p.Nombre</h4>
+
+                <p><strong>Categoría:</strong> @p.Categoria</p>
+                <p><strong>Marca:</strong> @p.Marca</p>
+                <p><strong>Precio:</strong> $@p.Precio</p>
+
+                <p style="color:green;"><strong>★ Favorito</strong></p>
+
+            </div>
+        }
+
+    </div>
+}
